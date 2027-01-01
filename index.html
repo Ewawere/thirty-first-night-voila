@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Court Game — Thirty First Night Voila</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef0fb;--card:#fff;--ink:#1b1c3a}
+@media(prefers-color-scheme:dark){:root{--bg:#14152b;--card:#22244a;--ink:#f1f0ff}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;height:100%;margin:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+#top,.m{background:var(--card);border-radius:12px;padding:8px 12px}
+#log{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px}.row>input{flex:1;min-width:0}
+input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #f2b320;background:var(--card);color:var(--ink)}
+small{display:block;opacity:.7}.m button{font-size:.75rem;padding:2px 8px}[hidden]{display:none!important}
+</style></head><body><main>
+<div id="top"><b>Court Game — Thirty First Night Voila</b><div id="info">Enter your name. The game go give you role.</div></div>
+<div id="log" aria-live="polite"></div>
+<div class="row" id="vote" hidden><button id="g">Guilty</button><button id="ng">Not guilty</button></div>
+<div class="row"><input id="in" maxlength="300" placeholder="Your name" aria-label="Message or name"><button id="go">Join</button></div>
+<button id="next" hidden>Next case</button>
+</main>
+<script>
+const URL_='https://fwgphgbsbrvzoooxjwjq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_bG5lWQf65jRGeXIkm0uj6A_zBBLdyDs';
+const $=id=>document.getElementById(id);
+let token,name_,caseId,seen=new Set(),busy=false;
+try{token=sessionStorage.t}catch{}
+if(!token){token=crypto.randomUUID();try{sessionStorage.t=token}catch{}}
+async function rpc(fn,args){
+  const r=await fetch(URL_+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,...args})});
+  const t=await r.text();const d=t?JSON.parse(t):null;
+  if(!r.ok)throw new Error(d&&d.message||'Network wahala');return d;
+}
+const fail=e=>alert(e.message);
+async function join(){
+  caseId=await rpc('join_case',{p_name:name_});
+  try{localStorage.courtName=name_}catch{}
+  seen.clear();$('log').textContent='';$('in').value='';$('in').placeholder='Type for court';$('go').textContent='Send';$('next').hidden=true;
+  await refresh();
+}
+async function refresh(){
+  if(!caseId||busy)return;busy=true;
+  try{
+    const id=caseId,s=await rpc('case_state',{p_case:id});
+    if(!s||id!==caseId)return;
+    let info='You be: '+s.role.toUpperCase()+'\n'+s.story+'\nFor court: '+s.players.map(p=>p.name+' ('+p.role+')').join(', ');
+    if(s.guilty!==null)info+='\n'+(s.result?'Truth: ':'Secret, you only: ')+(s.guilty?'Accused DO am.':'Accused NO do am.');
+    if(!s.result)info+='\n'+(!s.turn?'Waiting: need at least 3 people.':s.turn===s.role?'YOUR TURN: '+s.left+'s':s.turn+' dey talk: '+s.left+'s');
+    if(s.result)info+='\nVERDICT: '+s.result.toUpperCase();
+    $('info').textContent=info;$('info').style.whiteSpace='pre-line';
+    $('vote').hidden=!(s.role.startsWith('judge')&&!s.result);
+    $('next').hidden=!s.result;
+    for(const m of s.messages){
+      if(seen.has(m.id))continue;seen.add(m.id);
+      const d=document.createElement('div');d.className='m';
+      const w=document.createElement('small');w.textContent=m.name+' · '+m.role;
+      const b=document.createElement('button');b.textContent='Report';
+      b.onclick=()=>rpc('report_message',{p_message:m.id}).then(()=>d.remove(),fail);
+      d.append(w,m.body+' ',b);$('log').append(d);$('log').scrollTop=$('log').scrollHeight;
+    }
+  }catch(e){console.error(e)}finally{busy=false}
+}
+async function go(){
+  const v=$('in').value.trim();if(!v)return;
+  try{
+    if(!caseId){name_=v;await join()}
+    else{await rpc('send_message',{p_case:caseId,p_body:v});$('in').value='';await refresh()}
+  }catch(e){fail(e)}
+}
+$('go').onclick=go;$('in').onkeydown=e=>{if(e.key==='Enter')go()};
+const vote=g=>rpc('cast_vote',{p_case:caseId,p_guilty:g}).then(refresh,fail);
+$('g').onclick=()=>vote(true);$('ng').onclick=()=>vote(false);
+$('next').onclick=()=>join().catch(fail);
+setInterval(refresh,2000);
+try{name_=localStorage.courtName}catch{}
+if(name_)join().catch(fail);
+</script></body></html>
