@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Court Game — Thirty First Night Voila</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7145177427310109" crossorigin="anonymous"></script>
 <style>
 :root{
   color-scheme:light dark;
@@ -49,7 +50,6 @@ main{
   gap:10px;
 }
 
-/* Cards */
 .card{
   background:var(--card);
   border-radius:var(--radius);
@@ -71,77 +71,36 @@ main{
   line-height:1.5;
 }
 
-/* Balance */
+/* Balance + compact earn */
+.top-bar{
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
 #bal{
-  display:block;
+  flex:1;
   font-weight:700;
-  font-size:1.05rem;
+  font-size:.95rem;
   background:var(--gold-soft);
   color:var(--ink);
   border:1.5px solid var(--gold);
   border-radius:999px;
-  padding:10px 14px;
+  padding:8px 12px;
   text-align:center;
-}
-
-/* Watch to earn */
-.earn{
-  background:var(--card);
-  border-radius:var(--radius);
-  border:1.5px solid var(--gold);
-  box-shadow:var(--shadow);
-  padding:14px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.earn-head{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.earn-icon{
-  width:42px;height:42px;
-  border-radius:12px;
-  background:var(--gold-soft);
-  border:1.5px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.35rem;
-  flex-shrink:0;
-}
-.earn-title{font-weight:700;font-size:.98rem;margin:0}
-.earn-sub{margin:2px 0 0;color:var(--muted);font-size:.82rem}
-#adSlot{
-  min-height:90px;
-  border-radius:10px;
-  border:1.5px dashed var(--line);
-  background:rgba(0,0,0,.03);
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--muted);
-  font-size:.8rem;
-  text-align:center;
-  padding:12px;
-}
-@media(prefers-color-scheme:dark){
-  #adSlot{background:rgba(255,255,255,.04)}
-}
-#adSlot.watching{
-  border-style:solid;
-  border-color:var(--gold);
-  background:var(--gold-soft);
-  color:var(--ink);
-  font-weight:600;
 }
 #ad{
-  width:100%;
+  flex-shrink:0;
   background:var(--gold);
   color:#111;
   border-color:var(--gold);
   font-weight:700;
-  padding:12px;
-  border-radius:11px;
+  font-size:.78rem;
+  padding:8px 12px;
+  border-radius:999px;
+  white-space:nowrap;
 }
 #ad:disabled{
   background:var(--card);
@@ -149,13 +108,25 @@ main{
   border-color:var(--line);
 }
 #adStatus{
-  text-align:center;
-  font-size:.8rem;
+  font-size:.75rem;
   color:var(--muted);
-  min-height:1.2em;
+  text-align:center;
+  min-height:0;
 }
+#adStatus:empty{display:none}
 
-/* Scene / players */
+/* Tiny ad unit — does not cover game */
+#adSlot{
+  max-height:60px;
+  overflow:hidden;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#adSlot:empty{display:none}
+
+/* Scene */
 #scene{
   display:flex;
   flex-wrap:wrap;
@@ -181,10 +152,7 @@ main{
   box-shadow:var(--shadow);
   transition:transform .15s, border-color .15s, background .15s;
 }
-#scene button span{
-  font-size:1.7rem;
-  line-height:1.1;
-}
+#scene button span{font-size:1.7rem;line-height:1.1}
 #scene button:active{transform:scale(.96)}
 #scene .on{
   background:var(--gold);
@@ -228,7 +196,7 @@ details.acct:not([open]) summary::before{transform:rotate(-90deg)}
 .acct-actions button{flex:1;min-width:calc(50% - 4px);font-size:.82rem;padding:9px}
 #del{border-color:var(--danger);color:var(--danger)}
 
-/* Log / messages */
+/* Log */
 #log{
   flex:1;
   overflow-y:auto;
@@ -270,7 +238,6 @@ details.acct:not([open]) summary::before{transform:rotate(-90deg)}
   background:var(--gold-soft);
 }
 
-/* Rows & controls */
 .row{display:flex;gap:8px;align-items:stretch}
 .row>input{flex:1;min-width:0}
 input,button{
@@ -314,7 +281,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
   color:var(--danger);
 }
 
-/* Private message composer + emotes */
 #pm{
   display:flex;
   flex-wrap:wrap;
@@ -346,21 +312,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div id="info">Enter your name. The game go give you role.</div>
 </div>
 
-<b id="bal"></b>
+<div class="top-bar">
+  <b id="bal"></b>
+  <button id="ad" type="button">Earn ₦5k</button>
+</div>
+<div id="adStatus"></div>
 
-<section class="earn" aria-labelledby="earnTitle">
-  <div class="earn-head">
-    <div class="earn-icon" aria-hidden="true">▶</div>
-    <div>
-      <p class="earn-title" id="earnTitle">Watch to earn</p>
-      <p class="earn-sub">Watch a short ad → get <strong>₦5,000</strong> play money</p>
-    </div>
-  </div>
-  <!-- Google AdSense unit goes here later. Keep this container. -->
-  <div id="adSlot">Ad slot ready for Google AdSense</div>
-  <button id="ad" type="button">Watch ad · earn ₦5,000</button>
-  <div id="adStatus"></div>
-</section>
+<!-- Small AdSense slot (does not cover the game) -->
+<div id="adSlot">
+  <ins class="adsbygoogle"
+       style="display:block;width:100%;max-height:60px"
+       data-ad-client="ca-pub-7145177427310109"
+       data-ad-slot="0000000000"
+       data-ad-format="horizontal"
+       data-full-width-responsive="false"></ins>
+</div>
 
 <div id="scene"></div>
 
@@ -490,7 +456,7 @@ function talk(to,mine){
   btn(box,'✕',()=>box.textContent='');
 }
 
-/* —— Watch to earn (AdSense-ready) —— */
+/* Compact Watch / Earn */
 const WATCH_SECS=8, COOLDOWN_SECS=30;
 let adBusy=false, adCooldownUntil=0;
 function setAdStatus(t){$('adStatus').textContent=t||''}
@@ -499,11 +465,10 @@ function tickCooldown(){
   if(left>0){
     $('ad').disabled=true;
     $('ad').textContent='Wait '+left+'s';
-    setAdStatus('Next ad available soon');
     setTimeout(tickCooldown,1000);
   }else if(!adBusy){
     $('ad').disabled=false;
-    $('ad').textContent='Watch ad · earn ₦5,000';
+    $('ad').textContent='Earn ₦5k';
     setAdStatus('');
   }
 }
@@ -511,35 +476,32 @@ $('ad').onclick=()=>{
   if(adBusy||Date.now()<adCooldownUntil)return;
   adBusy=true;
   $('ad').disabled=true;
-  const slot=$('adSlot');
-  slot.classList.add('watching');
   let left=WATCH_SECS;
-  slot.textContent='Watching… '+left+'s';
-  setAdStatus('Stay on this screen to earn your reward');
-  $('ad').textContent='Watching…';
+  setAdStatus('Watching… stay on screen');
+  $('ad').textContent=left+'s…';
   const timer=setInterval(()=>{
     left--;
     if(left>0){
-      slot.textContent='Watching… '+left+'s';
-      $('ad').textContent='Watching… '+left+'s';
+      $('ad').textContent=left+'s…';
     }else{
       clearInterval(timer);
-      slot.classList.remove('watching');
-      slot.textContent='Ad slot ready for Google AdSense';
       act('add_ad_money',{}).then(()=>{
-        setAdStatus('+₦5,000 added to your balance');
+        setAdStatus('+₦5,000 added');
         adBusy=false;
         adCooldownUntil=Date.now()+COOLDOWN_SECS*1000;
         tickCooldown();
       },e=>{
         adBusy=false;
         $('ad').disabled=false;
-        $('ad').textContent='Watch ad · earn ₦5,000';
-        setAdStatus(e.message||'Could not add reward. Try again.');
+        $('ad').textContent='Earn ₦5k';
+        setAdStatus(e.message||'Reward failed. Try again.');
       });
     }
   },1000);
 };
+
+/* Push AdSense (slot ID still placeholder — replace 0000000000 with your real unit) */
+try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
 
 for(const e of ['💦','🦵','😭','👉'])btn($('emo'),e,()=>caseId&&act('emote',{p_case:caseId,p_emote:e}));
 $('sue').onclick=()=>act('sue_lawyer',{p_case:caseId});
