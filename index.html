@@ -71,29 +71,88 @@ main{
   line-height:1.5;
 }
 
-/* Balance row */
-.bal-row{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
+/* Balance */
 #bal{
-  flex:1;
+  display:block;
   font-weight:700;
   font-size:1.05rem;
   background:var(--gold-soft);
   color:var(--ink);
   border:1.5px solid var(--gold);
   border-radius:999px;
-  padding:8px 14px;
+  padding:10px 14px;
   text-align:center;
 }
-#ad{
+
+/* Watch to earn */
+.earn{
+  background:var(--card);
+  border-radius:var(--radius);
+  border:1.5px solid var(--gold);
+  box-shadow:var(--shadow);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.earn-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.earn-icon{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:var(--gold-soft);
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;
   flex-shrink:0;
-  font-size:.78rem;
-  padding:8px 12px;
-  border-radius:999px;
-  white-space:nowrap;
+}
+.earn-title{font-weight:700;font-size:.98rem;margin:0}
+.earn-sub{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+#adSlot{
+  min-height:90px;
+  border-radius:10px;
+  border:1.5px dashed var(--line);
+  background:rgba(0,0,0,.03);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+  padding:12px;
+}
+@media(prefers-color-scheme:dark){
+  #adSlot{background:rgba(255,255,255,.04)}
+}
+#adSlot.watching{
+  border-style:solid;
+  border-color:var(--gold);
+  background:var(--gold-soft);
+  color:var(--ink);
+  font-weight:600;
+}
+#ad{
+  width:100%;
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+  font-weight:700;
+  padding:12px;
+  border-radius:11px;
+}
+#ad:disabled{
+  background:var(--card);
+  color:var(--muted);
+  border-color:var(--line);
+}
+#adStatus{
+  text-align:center;
+  font-size:.8rem;
+  color:var(--muted);
+  min-height:1.2em;
 }
 
 /* Scene / players */
@@ -232,7 +291,7 @@ button{
   transition:background .15s, transform .1s, opacity .15s;
 }
 button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.55;cursor:not-allowed}
 #go{
   background:var(--gold);
   color:#111;
@@ -287,10 +346,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="info">Enter your name. The game go give you role.</div>
 </div>
 
-<div class="bal-row">
-  <b id="bal"></b>
-  <button id="ad" type="button">+₦5k ad</button>
-</div>
+<b id="bal"></b>
+
+<section class="earn" aria-labelledby="earnTitle">
+  <div class="earn-head">
+    <div class="earn-icon" aria-hidden="true">▶</div>
+    <div>
+      <p class="earn-title" id="earnTitle">Watch to earn</p>
+      <p class="earn-sub">Watch a short ad → get <strong>₦5,000</strong> play money</p>
+    </div>
+  </div>
+  <!-- Google AdSense unit goes here later. Keep this container. -->
+  <div id="adSlot">Ad slot ready for Google AdSense</div>
+  <button id="ad" type="button">Watch ad · earn ₦5,000</button>
+  <div id="adStatus"></div>
+</section>
 
 <div id="scene"></div>
 
@@ -419,7 +489,58 @@ function talk(to,mine){
   const bl=btn(box,blocked.includes(to)?'Unblock':'Block',()=>{act('toggle_block',{p_case:caseId,p_role:to});box.textContent=''});
   btn(box,'✕',()=>box.textContent='');
 }
-$('ad').onclick=()=>{const b=$('ad');b.disabled=true;setTimeout(()=>{act('add_ad_money',{});b.disabled=false},5000)};
+
+/* —— Watch to earn (AdSense-ready) —— */
+const WATCH_SECS=8, COOLDOWN_SECS=30;
+let adBusy=false, adCooldownUntil=0;
+function setAdStatus(t){$('adStatus').textContent=t||''}
+function tickCooldown(){
+  const left=Math.ceil((adCooldownUntil-Date.now())/1000);
+  if(left>0){
+    $('ad').disabled=true;
+    $('ad').textContent='Wait '+left+'s';
+    setAdStatus('Next ad available soon');
+    setTimeout(tickCooldown,1000);
+  }else if(!adBusy){
+    $('ad').disabled=false;
+    $('ad').textContent='Watch ad · earn ₦5,000';
+    setAdStatus('');
+  }
+}
+$('ad').onclick=()=>{
+  if(adBusy||Date.now()<adCooldownUntil)return;
+  adBusy=true;
+  $('ad').disabled=true;
+  const slot=$('adSlot');
+  slot.classList.add('watching');
+  let left=WATCH_SECS;
+  slot.textContent='Watching… '+left+'s';
+  setAdStatus('Stay on this screen to earn your reward');
+  $('ad').textContent='Watching…';
+  const timer=setInterval(()=>{
+    left--;
+    if(left>0){
+      slot.textContent='Watching… '+left+'s';
+      $('ad').textContent='Watching… '+left+'s';
+    }else{
+      clearInterval(timer);
+      slot.classList.remove('watching');
+      slot.textContent='Ad slot ready for Google AdSense';
+      act('add_ad_money',{}).then(()=>{
+        setAdStatus('+₦5,000 added to your balance');
+        adBusy=false;
+        adCooldownUntil=Date.now()+COOLDOWN_SECS*1000;
+        tickCooldown();
+      },e=>{
+        adBusy=false;
+        $('ad').disabled=false;
+        $('ad').textContent='Watch ad · earn ₦5,000';
+        setAdStatus(e.message||'Could not add reward. Try again.');
+      });
+    }
+  },1000);
+};
+
 for(const e of ['💦','🦵','😭','👉'])btn($('emo'),e,()=>caseId&&act('emote',{p_case:caseId,p_emote:e}));
 $('sue').onclick=()=>act('sue_lawyer',{p_case:caseId});
 function restart(t){try{sessionStorage.removeItem('t');if(t)localStorage.courtToken=t;else{localStorage.removeItem('courtToken');localStorage.removeItem('courtName')}}catch{}location.reload()}
