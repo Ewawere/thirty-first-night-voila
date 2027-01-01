@@ -1,32 +1,335 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Court Game — Thirty First Night Voila</title>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Court Game — Thirty First Night Voila</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef0fb;--card:#fff;--ink:#1b1c3a}
-@media(prefers-color-scheme:dark){:root{--bg:#14152b;--card:#22244a;--ink:#f1f0ff}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:480px;height:100%;margin:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-#top,.m{background:var(--card);border-radius:12px;padding:8px 12px}
-#log{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
-.row{display:flex;gap:6px}.row>input{flex:1;min-width:0}
-input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #f2b320;background:var(--card);color:var(--ink)}
-small{display:block;opacity:.7}.m button{font-size:.75rem;padding:2px 8px}[hidden]{display:none!important}
-#scene,#emo,#pm{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}#scene button{font-size:.7rem;padding:4px}#scene span{display:block;font-size:1.8rem}
-#scene .on{background:#f2b320;color:#000;animation:b .6s infinite alternate}@keyframes b{to{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){#scene .on{animation:none}}
-#pm:empty{display:none}.row input{min-width:0;width:100%}.pv{border:2px dashed #f2b320}
-</style></head><body><main>
-<div id="top"><b>Court Game</b><div id="info">Enter your name. The game go give you role.</div></div>
-<div class="row"><b id="bal" style="flex:1"></b><button id="ad">Test ad +₦5,000</button></div>
+:root{
+  color-scheme:light dark;
+  --bg:#e8eaf6;
+  --card:#ffffff;
+  --ink:#1a1b2e;
+  --muted:#5c5f7a;
+  --line:#d8dbe8;
+  --gold:#e8a317;
+  --gold-soft:#fff4d6;
+  --danger:#c0392b;
+  --ok:#1e7a4a;
+  --shadow:0 4px 18px rgba(26,27,46,.08);
+  --radius:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#10112a;
+    --card:#1c1e3a;
+    --ink:#f0efff;
+    --muted:#a0a3c0;
+    --line:#2e3158;
+    --gold:#f2b320;
+    --gold-soft:#3a3010;
+    --shadow:0 4px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.45 system-ui,-apple-system,sans-serif;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  -webkit-tap-highlight-color:transparent;
+}
+main{
+  max-width:440px;
+  height:100%;
+  margin:auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+#top{padding:14px 16px}
+#top b{
+  display:block;
+  font-size:1.05rem;
+  letter-spacing:.02em;
+  margin-bottom:6px;
+}
+#info{
+  color:var(--muted);
+  font-size:.92rem;
+  white-space:pre-line;
+  line-height:1.5;
+}
+
+/* Balance row */
+.bal-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#bal{
+  flex:1;
+  font-weight:700;
+  font-size:1.05rem;
+  background:var(--gold-soft);
+  color:var(--ink);
+  border:1.5px solid var(--gold);
+  border-radius:999px;
+  padding:8px 14px;
+  text-align:center;
+}
+#ad{
+  flex-shrink:0;
+  font-size:.78rem;
+  padding:8px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* Scene / players */
+#scene{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  min-height:0;
+}
+#scene:empty{display:none}
+#scene button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  min-width:72px;
+  max-width:110px;
+  padding:8px 6px;
+  font-size:.72rem;
+  font-weight:600;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:transform .15s, border-color .15s, background .15s;
+}
+#scene button span{
+  font-size:1.7rem;
+  line-height:1.1;
+}
+#scene button:active{transform:scale(.96)}
+#scene .on{
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+  animation:bounce .55s infinite alternate;
+}
+@keyframes bounce{to{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#scene .on{animation:none}}
+
+/* Account */
+details.acct{
+  background:var(--card);
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:0;
+  overflow:hidden;
+}
+details.acct summary{
+  list-style:none;
+  cursor:pointer;
+  padding:12px 14px;
+  font-weight:650;
+  font-size:.95rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+details.acct summary::-webkit-details-marker{display:none}
+details.acct summary::before{
+  content:'▾';
+  font-size:.75rem;
+  opacity:.6;
+  transition:transform .2s;
+}
+details.acct:not([open]) summary::before{transform:rotate(-90deg)}
+.acct-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+#who{margin:0;color:var(--muted);font-size:.85rem}
+.acct-actions{display:flex;flex-wrap:wrap;gap:6px}
+.acct-actions button{flex:1;min-width:calc(50% - 4px);font-size:.82rem;padding:9px}
+#del{border-color:var(--danger);color:var(--danger)}
+
+/* Log / messages */
+#log{
+  flex:1;
+  overflow-y:auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:2px 0;
+  -webkit-overflow-scrolling:touch;
+}
+.m{
+  background:var(--card);
+  border-radius:12px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  font-size:.92rem;
+  line-height:1.4;
+}
+.m small{
+  display:block;
+  opacity:.75;
+  font-size:.75rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  margin-bottom:4px;
+  color:var(--muted);
+}
+.m button{
+  font-size:.7rem;
+  padding:3px 8px;
+  margin-left:4px;
+  border-radius:6px;
+  vertical-align:middle;
+}
+.pv{
+  border:1.5px dashed var(--gold);
+  background:var(--gold-soft);
+}
+
+/* Rows & controls */
+.row{display:flex;gap:8px;align-items:stretch}
+.row>input{flex:1;min-width:0}
+input,button{
+  font:inherit;
+  padding:11px 12px;
+  border-radius:11px;
+  border:1.5px solid var(--gold);
+  background:var(--card);
+  color:var(--ink);
+}
+input:focus,button:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:1px;
+}
+button{
+  cursor:pointer;
+  font-weight:600;
+  transition:background .15s, transform .1s, opacity .15s;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#go{
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+  min-width:72px;
+}
+#vote button{flex:1;font-weight:700}
+#g{border-color:var(--danger);color:var(--danger)}
+#ng{border-color:var(--ok);color:var(--ok)}
+#next{
+  width:100%;
+  background:var(--gold);
+  color:#111;
+  font-weight:700;
+  padding:12px;
+}
+#sue{
+  width:100%;
+  border-color:var(--danger);
+  color:var(--danger);
+}
+
+/* Private message composer + emotes */
+#pm{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+#pm:empty{display:none}
+#pm input{flex:1;min-width:120px}
+#emo{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+}
+#emo:empty{display:none}
+#emo button{
+  font-size:1.25rem;
+  padding:6px 10px;
+  border-radius:10px;
+  min-width:44px;
+}
+
+[hidden]{display:none!important}
+</style>
+</head><body><main>
+
+<div id="top" class="card">
+  <b>⚖ Thirty First Night Voila</b>
+  <div id="info">Enter your name. The game go give you role.</div>
+</div>
+
+<div class="bal-row">
+  <b id="bal"></b>
+  <button id="ad" type="button">+₦5k ad</button>
+</div>
+
 <div id="scene"></div>
-<details><summary>My account</summary><p id="who">Sign up to keep your balance on any phone. No password reset yet, so keep your password well.</p>
-<div class="row"><input id="u" placeholder="Username" autocomplete="username" aria-label="Username"><input id="pw" type="password" placeholder="Password (8+)" autocomplete="current-password" aria-label="Password"></div>
-<button id="su">Sign up</button> <button id="li">Log in</button> <button id="lo">Log out</button> <button id="del">Delete account</button></details>
+
+<details class="acct">
+  <summary>My account</summary>
+  <div class="acct-body">
+    <p id="who">Sign up to keep your balance on any phone. No password reset yet — keep your password safe.</p>
+    <div class="row">
+      <input id="u" placeholder="Username" autocomplete="username" aria-label="Username">
+      <input id="pw" type="password" placeholder="Password (8+)" autocomplete="current-password" aria-label="Password">
+    </div>
+    <div class="acct-actions">
+      <button id="su" type="button">Sign up</button>
+      <button id="li" type="button">Log in</button>
+      <button id="lo" type="button">Log out</button>
+      <button id="del" type="button">Delete account</button>
+    </div>
+  </div>
+</details>
+
 <div id="log" aria-live="polite"></div>
-<div class="row" id="vote" hidden><button id="g">Guilty</button><button id="ng">Not guilty</button></div>
-<div class="row"><input id="in" maxlength="300" placeholder="Your name" aria-label="Message or name"><button id="go">Join</button></div>
-<div id="pm"></div><div id="emo"></div><button id="sue" hidden>Sue my lawyer</button>
-<button id="next" hidden>Next case</button>
+
+<div class="row" id="vote" hidden>
+  <button id="g" type="button">Guilty</button>
+  <button id="ng" type="button">Not guilty</button>
+</div>
+
+<div class="row">
+  <input id="in" maxlength="300" placeholder="Your name" aria-label="Message or name">
+  <button id="go" type="button">Join</button>
+</div>
+
+<div id="pm"></div>
+<div id="emo"></div>
+<button id="sue" type="button" hidden>Sue my lawyer</button>
+<button id="next" type="button" hidden>Next case</button>
+
 </main>
+
 <noscript><p>Code no dey run here. Open the Vercel link for Safari or Chrome.</p></noscript>
 <script>window.onerror=m=>{document.getElementById('info').textContent='Error: '+m};</script>
 <script>
