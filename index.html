@@ -6,65 +6,47 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:480px;height:100%;margin:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-#top,.m,.acct{background:var(--card);border-radius:12px;padding:8px 12px}
+#top,.m{background:var(--card);border-radius:12px;padding:8px 12px}
 #log{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
-.row{display:flex;gap:6px;flex-wrap:wrap}.row>input{flex:1;min-width:0}
+.row{display:flex;gap:6px}.row>input{flex:1;min-width:0}
 input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #f2b320;background:var(--card);color:var(--ink)}
-button.danger{border-color:#c44;color:#c44}
 small{display:block;opacity:.7}.m button{font-size:.75rem;padding:2px 8px}[hidden]{display:none!important}
-code{font-family:ui-monospace,monospace;font-size:.85em;word-break:break-all}
-.acct details{cursor:pointer}.acct summary{font-weight:600;list-style:none}.acct summary::-webkit-details-marker{display:none}
+#scene,#emo,#pm{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}#scene button{font-size:.7rem;padding:4px}#scene span{display:block;font-size:1.8rem}
+#scene .on{background:#f2b320;color:#000;animation:b .6s infinite alternate}@keyframes b{to{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){#scene .on{animation:none}}
+#pm:empty{display:none}.row input{min-width:0;width:100%}.pv{border:2px dashed #f2b320}
 </style></head><body><main>
-<div id="top"><b>Court Game — Thirty First Night Voila</b><div id="info">Enter your name. The game go give you role.</div></div>
-
-<div class="acct">
-  <details id="acctPanel">
-    <summary>Account · balance & login</summary>
-    <p style="margin:8px 0 4px"><small>Your account code (save this). Same code = same balance on any phone/browser.</small></p>
-    <p style="margin:0 0 8px"><code id="codeShow">…</code></p>
-    <div class="row">
-      <button type="button" id="copyCode">Copy code</button>
-      <button type="button" id="delAcct" class="danger">Delete account</button>
-    </div>
-    <p style="margin:12px 0 4px"><small>Restore on a new phone or after clearing data:</small></p>
-    <div class="row">
-      <input id="codeIn" maxlength="80" placeholder="Paste account code" aria-label="Account recovery code">
-      <button type="button" id="restore">Login</button>
-    </div>
-  </details>
-</div>
-
+<div id="top"><b>Court Game</b><div id="info">Enter your name. The game go give you role.</div></div>
+<div class="row"><b id="bal" style="flex:1"></b><button id="ad">Test ad +₦5,000</button></div>
+<div id="scene"></div>
+<details><summary>My account</summary><p id="who">Sign up to keep your balance on any phone. No password reset yet, so keep your password well.</p>
+<div class="row"><input id="u" placeholder="Username" autocomplete="username" aria-label="Username"><input id="pw" type="password" placeholder="Password (8+)" autocomplete="current-password" aria-label="Password"></div>
+<button id="su">Sign up</button> <button id="li">Log in</button> <button id="lo">Log out</button> <button id="del">Delete account</button></details>
 <div id="log" aria-live="polite"></div>
 <div class="row" id="vote" hidden><button id="g">Guilty</button><button id="ng">Not guilty</button></div>
 <div class="row"><input id="in" maxlength="300" placeholder="Your name" aria-label="Message or name"><button id="go">Join</button></div>
+<div id="pm"></div><div id="emo"></div><button id="sue" hidden>Sue my lawyer</button>
 <button id="next" hidden>Next case</button>
 </main>
+<noscript><p>Code no dey run here. Open the Vercel link for Safari or Chrome.</p></noscript>
+<script>window.onerror=m=>{document.getElementById('info').textContent='Error: '+m};</script>
 <script>
 const URL_='https://fwgphgbsbrvzoooxjwjq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_bG5lWQf65jRGeXIkm0uj6A_zBBLdyDs';
 const $=id=>document.getElementById(id);
 let token,name_,caseId,seen=new Set(),busy=false;
-
-function loadToken(){
-  try{token=localStorage.t}catch{}
-  if(!token){
-    token=crypto.randomUUID();
-    try{localStorage.t=token}catch{}
-  }
-  $('codeShow').textContent=token;
-}
-loadToken();
-
+try{token=localStorage.courtToken||sessionStorage.t}catch{}
+if(!token){token='10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));}
+try{localStorage.courtToken=token}catch{}
 async function rpc(fn,args){
   const r=await fetch(URL_+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,...args})});
   const t=await r.text();const d=t?JSON.parse(t):null;
   if(!r.ok)throw new Error(d&&d.message||'Network wahala');return d;
 }
-const fail=e=>alert(e.message);
-
+const fail=e=>{$('info').textContent='Error: '+e.message};
+if(location.protocol!=='https:')$('info').textContent='This na file preview. Put am online (Vercel link) before you play.';
 async function join(){
   caseId=await rpc('join_case',{p_name:name_});
   try{localStorage.courtName=name_}catch{}
-  seen.clear();$('log').textContent='';$('in').value='';$('in').placeholder='Type for court';$('go').textContent='Send';$('next').hidden=true;
+  seen.clear();$('pm').textContent='';$('log').textContent='';$('in').value='';$('in').placeholder='Type for court';$('go').textContent='Send';$('next').hidden=true;
   await refresh();
 }
 async function refresh(){
@@ -81,14 +63,68 @@ async function refresh(){
     $('next').hidden=!s.result;
     for(const m of s.messages){
       if(seen.has(m.id))continue;seen.add(m.id);
-      const d=document.createElement('div');d.className='m';
+      const d=document.createElement('div');d.className='m';d.dataset.role=m.role;
       const w=document.createElement('small');w.textContent=m.name+' · '+m.role;
       const b=document.createElement('button');b.textContent='Report';
       b.onclick=()=>rpc('report_message',{p_message:m.id}).then(()=>d.remove(),fail);
       d.append(w,m.body+' ',b);$('log').append(d);$('log').scrollTop=$('log').scrollHeight;
     }
+    const x=await rpc('extras',{p_case:id});if(!x||id!==caseId)return;
+    draw(s,x);
+    const hide=await rpc('blocked_roles',{p_case:id});if(id!==caseId)return;
+    blocked=hide;for(const el of $('log').children)el.hidden=hide.includes(el.dataset.role);
   }catch(e){console.error(e)}finally{busy=false}
 }
+const face={accused:'😐',accuser:'😠','accused lawyer':'👨🏾‍💼','accuser lawyer':'👩🏾‍💼'};
+const act=(fn,a)=>rpc(fn,a).then(refresh,fail);
+function btn(box,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b);return b}
+function draw(s,x){
+  $('bal').textContent='₦'+x.balance.toLocaleString('en')+' play money';
+  $('scene').textContent='';
+  for(const p of s.players){
+    const me=p.role===s.role,b=btn($('scene'),p.name+(me?' (you)':''),()=>{if(!me)talk(p.role,s.role)});
+    const f=document.createElement('span');
+    f.textContent=(x.emotes&&x.emotes[p.role])||(p.role===s.turn&&s.left<=10?'😰':face[p.role]||'⚖️');
+    b.prepend(f);if(p.role===s.turn&&!s.result)b.className='on';
+  }
+  const lost=s.result==='guilty'?'accused':s.result==='not guilty'?'accuser':'';
+  $('sue').hidden=!(lost===s.role&&!x.next&&s.players.some(p=>p.role===lost+' lawyer'));
+  if(x.next){$('next').hidden=false;$('next').textContent='Go to lawyer case';$('next').onclick=()=>{caseId=x.next;seen.clear();$('log').textContent='';$('pm').textContent='';refresh()}}
+  else{$('next').textContent='Next case';$('next').onclick=()=>join().catch(fail)}
+  for(const m of x.pms){
+    const key='p'+m.id+m.status;if(seen.has(key))continue;seen.add(key);
+    let d=$(('p'+m.id));if(!d){d=document.createElement('div');d.id='p'+m.id;d.className='m pv';$('log').append(d)}
+    if(m.from_role!==s.role)d.dataset.role=m.from_role;
+    d.textContent='Private, '+m.from_role+' to '+m.to_role+': '+(m.price?'My price na ₦'+m.price.toLocaleString('en')+' ('+m.status+')':m.body)+' ';
+    if(m.to_role===s.role){
+      if(m.status==='open'){btn(d,'Pay',()=>act('answer_offer',{p_offer:m.id,p_pay:true}));btn(d,'Refuse',()=>act('answer_offer',{p_offer:m.id,p_pay:false}))}
+      btn(d,'Report',()=>rpc('report_pm',{p_id:m.id}).then(()=>d.remove(),fail));
+    }
+    $('log').scrollTop=$('log').scrollHeight;
+  }
+}
+let blocked=[];
+function talk(to,mine){
+  const box=$('pm');box.textContent='';
+  const i=document.createElement('input');i.placeholder='Private to '+to;i.setAttribute('aria-label',i.placeholder);box.append(i);
+  const send=(body,price)=>{act('send_pm',{p_case:caseId,p_to:to,p_body:body,p_price:price});i.value=''};
+  btn(box,'Send',()=>i.value.trim()&&send(i.value.trim(),null));
+  if(mine.startsWith('judge')){
+    btn(box,'Send as price',()=>{const n=parseInt(i.value.replace(/\D/g,''),10);n?send('price',n):alert('Type amount')});
+    btn(box,'Expose',()=>act('expose',{p_case:caseId,p_who:to}));
+  }
+  const bl=btn(box,blocked.includes(to)?'Unblock':'Block',()=>{act('toggle_block',{p_case:caseId,p_role:to});box.textContent=''});
+  btn(box,'✕',()=>box.textContent='');
+}
+$('ad').onclick=()=>{const b=$('ad');b.disabled=true;setTimeout(()=>{act('add_ad_money',{});b.disabled=false},5000)};
+for(const e of ['💦','🦵','😭','👉'])btn($('emo'),e,()=>caseId&&act('emote',{p_case:caseId,p_emote:e}));
+$('sue').onclick=()=>act('sue_lawyer',{p_case:caseId});
+function restart(t){try{sessionStorage.removeItem('t');if(t)localStorage.courtToken=t;else{localStorage.removeItem('courtToken');localStorage.removeItem('courtName')}}catch{}location.reload()}
+const creds=()=>({p_user:$('u').value.trim(),p_pass:$('pw').value});
+$('su').onclick=()=>rpc('sign_up',creds()).then(()=>{$('who').textContent='Account created. Your balance dey safe.';$('pw').value=''},e=>alert(e.message));
+$('li').onclick=()=>rpc('log_in',creds()).then(t=>t?restart(t):alert('Wrong username or password. After 5 wrong tries, wait 15 minutes.'),e=>alert(e.message));
+$('lo').onclick=()=>{if(confirm('Log out? Guest balance wey you never sign up go lost.'))restart()};
+$('del').onclick=()=>{if(confirm('Delete your account, balance and messages forever?'))rpc('delete_account',{}).then(()=>restart(),e=>alert(e.message))};
 async function go(){
   const v=$('in').value.trim();if(!v)return;
   try{
@@ -99,38 +135,7 @@ async function go(){
 $('go').onclick=go;$('in').onkeydown=e=>{if(e.key==='Enter')go()};
 const vote=g=>rpc('cast_vote',{p_case:caseId,p_guilty:g}).then(refresh,fail);
 $('g').onclick=()=>vote(true);$('ng').onclick=()=>vote(false);
-$('next').onclick=()=>join().catch(fail);
 setInterval(refresh,2000);
 try{name_=localStorage.courtName}catch{}
 if(name_)join().catch(fail);
-
-// ——— Account helpers ———
-$('copyCode').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(token);
-    alert('Account code copied. Save it somewhere safe.');
-  }catch{
-    prompt('Copy this account code:',token);
-  }
-};
-
-$('restore').onclick=()=>{
-  const v=$('codeIn').value.trim();
-  if(!v||v.length<8){alert('Paste a valid account code');return;}
-  if(!confirm('Switch to this account? Your current balance on this phone will be replaced by the one linked to the code.'))return;
-  try{
-    localStorage.t=v;
-    localStorage.removeItem('courtName');
-  }catch{}
-  location.reload();
-};
-
-$('delAcct').onclick=()=>{
-  if(!confirm('Delete this account on this device?\n\nYou will start fresh at the default balance.\n\nIf you still have the account code saved, you can restore later. If not, this balance is gone for good on the server side only when the backend supports full wipe.'))return;
-  try{
-    localStorage.removeItem('t');
-    localStorage.removeItem('courtName');
-  }catch{}
-  location.reload();
-};
 </script></body></html>
