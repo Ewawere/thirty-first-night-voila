@@ -6,19 +6,20 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7145177427310109" crossorigin="anonymous"></script>
 <style>
 :root{
-  --bg:#0b1220;
-  --card:#121c2e;
-  --card2:#18253c;
-  --ink:#f4f7ff;
-  --muted:#8b9bb8;
-  --line:#243149;
+  --bg:#070d18;
+  --card:#0f1829;
+  --card2:#152238;
+  --ink:#eef3ff;
+  --muted:#8ea0bf;
+  --line:#243553;
   --blue:#2f6fed;
-  --blue2:#1e4fbf;
-  --soft:#1a2740;
-  --danger:#e85d5d;
-  --ok:#3ecf8e;
-  --radius:14px;
-  --shadow:0 8px 28px rgba(0,0,0,.35);
+  --blue2:#1a4fc7;
+  --soft:#15233b;
+  --danger:#ff5c5c;
+  --ok:#3dd68c;
+  --stamp:#3d7eff;
+  --radius:16px;
+  --shadow:0 10px 32px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -29,406 +30,206 @@ body{
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   -webkit-tap-highlight-color:transparent;
 }
-#app{
-  max-width:440px;
-  height:100%;
-  margin:auto;
-  display:flex;
-  flex-direction:column;
-}
+#app{max-width:440px;height:100%;margin:auto;display:flex;flex-direction:column}
 
-/* ——— AUTH SCREEN ——— */
-#auth{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:24px 18px;
-  gap:18px;
-}
-.brand{
-  text-align:center;
-  margin-bottom:8px;
-}
+/* AUTH */
+#auth{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 18px;gap:18px}
+.brand{text-align:center}
 .brand .mark{
-  width:64px;height:64px;
-  margin:0 auto 12px;
-  border-radius:18px;
+  width:68px;height:68px;margin:0 auto 14px;border-radius:20px;
   background:linear-gradient(145deg,var(--blue),var(--blue2));
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.8rem;
-  box-shadow:0 10px 30px rgba(47,111,237,.35);
+  display:flex;align-items:center;justify-content:center;font-size:1.9rem;
+  box-shadow:0 12px 36px rgba(47,111,237,.4);
 }
-.brand h1{
-  margin:0;
-  font-size:1.45rem;
-  letter-spacing:.02em;
-}
-.brand p{
-  margin:6px 0 0;
-  color:var(--muted);
-  font-size:.9rem;
-}
+.brand h1{margin:0;font-size:1.5rem}
+.brand p{margin:8px 0 0;color:var(--muted);font-size:.9rem}
 .auth-card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px;
-  box-shadow:var(--shadow);
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
 }
-.auth-card h2{
-  margin:0;
-  font-size:1.05rem;
-}
-.auth-card .hint{
-  margin:0;
-  color:var(--muted);
-  font-size:.82rem;
-}
-.tabs{
-  display:flex;
-  gap:6px;
-  background:var(--soft);
-  padding:4px;
-  border-radius:12px;
-}
-.tabs button{
-  flex:1;
-  border:none;
-  background:transparent;
-  color:var(--muted);
-  padding:10px;
-  border-radius:10px;
-  font-weight:650;
-}
-.tabs button.on{
-  background:var(--blue);
-  color:#fff;
-}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:none;background:transparent;color:var(--muted);padding:10px;border-radius:10px;font-weight:650;cursor:pointer}
+.tabs button.on{background:var(--blue);color:#fff}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.78rem;color:var(--muted);font-weight:600}
 input{
-  width:100%;
-  padding:12px 14px;
-  border-radius:12px;
-  border:1.5px solid var(--line);
-  background:var(--card2);
-  color:var(--ink);
-  font:inherit;
+  width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card2);color:var(--ink);font:inherit;
 }
-input:focus{
-  outline:none;
-  border-color:var(--blue);
-}
+input:focus{outline:none;border-color:var(--blue)}
 .btn{
-  display:block;
-  width:100%;
-  padding:13px 14px;
-  border-radius:12px;
-  border:none;
-  font:inherit;
-  font-weight:700;
-  cursor:pointer;
-  text-align:center;
+  display:block;width:100%;padding:13px 14px;border-radius:12px;border:none;
+  font:inherit;font-weight:700;cursor:pointer;text-align:center;
 }
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:var(--blue);color:#fff}
-.btn-ghost{
-  background:transparent;
-  color:var(--ink);
-  border:1.5px solid var(--line);
-}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn-danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger)}
-#authErr{
-  color:var(--danger);
-  font-size:.85rem;
-  min-height:1.2em;
-  text-align:center;
-}
+#authErr{color:var(--danger);font-size:.85rem;min-height:1.2em;text-align:center}
+.hint{margin:0;color:var(--muted);font-size:.82rem}
 
-/* ——— GAME SCREEN ——— */
-#game{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:12px;
-  min-height:0;
-}
-.header{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:12px 14px;
-  box-shadow:var(--shadow);
-}
-.header .title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:6px;
-}
-.header .title b{font-size:1rem}
-.header .menu{
-  font-size:.78rem;
-  color:var(--muted);
-  background:var(--soft);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:5px 10px;
-  cursor:pointer;
-}
-#info{
-  color:var(--muted);
-  font-size:.88rem;
-  white-space:pre-line;
-  line-height:1.5;
-}
+/* GAME */
+#game{flex:1;display:flex;flex-direction:column;gap:10px;padding:12px;min-height:0}
 
-.top-bar{
-  display:flex;
-  gap:8px;
-  align-items:stretch;
+/* Charge sheet */
+.sheet-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
 }
+.sheet-card .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sheet-card .badge{
+  font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:3px 8px;
+}
+.sheet-card h2{margin:8px 0 4px;font-size:1.05rem}
+.sheet-meta{color:var(--muted);font-size:.82rem;line-height:1.55}
+.sheet-meta strong{color:var(--ink);font-weight:650}
+.role-pill{
+  display:inline-block;margin-top:8px;background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;
+}
+.role-pill.you{border-color:var(--blue);color:#9ec1ff}
+.stamp{
+  position:absolute;right:12px;top:48px;transform:rotate(-12deg);
+  border:2.5px solid var(--stamp);color:var(--stamp);font-weight:900;
+  font-size:.85rem;letter-spacing:.12em;padding:4px 10px;border-radius:6px;
+  opacity:.85;pointer-events:none;
+}
+.stamp.guilty{border-color:var(--danger);color:var(--danger)}
+.stamp.free{border-color:var(--ok);color:var(--ok)}
+.turn-bar{
+  margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--soft);
+  border:1px solid var(--line);font-size:.82rem;color:var(--muted);
+}
+.turn-bar.mine{border-color:var(--blue);color:#c5d9ff}
+
+.top-bar{display:flex;gap:8px;align-items:stretch}
 #bal{
-  flex:1;
-  font-weight:700;
-  font-size:.92rem;
-  background:var(--soft);
-  border:1.5px solid var(--blue);
-  color:var(--ink);
-  border-radius:999px;
-  padding:9px 12px;
-  text-align:center;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  flex:1;font-weight:700;font-size:.9rem;background:var(--soft);
+  border:1.5px solid var(--blue);border-radius:999px;padding:9px 12px;
+  text-align:center;display:flex;align-items:center;justify-content:center;
 }
 #ad{
-  flex-shrink:0;
-  background:var(--blue);
-  color:#fff;
-  border:none;
-  font-weight:700;
-  font-size:.78rem;
-  padding:9px 12px;
-  border-radius:999px;
-  white-space:nowrap;
-  cursor:pointer;
+  flex-shrink:0;background:var(--blue);color:#fff;border:none;font-weight:700;
+  font-size:.78rem;padding:9px 12px;border-radius:999px;cursor:pointer;
 }
 #ad:disabled{opacity:.5}
-#adStatus{
-  font-size:.75rem;
-  color:var(--muted);
-  text-align:center;
-}
+#adStatus{font-size:.75rem;color:var(--muted);text-align:center}
 #adStatus:empty{display:none}
-#adSlot{
-  max-height:50px;
-  overflow:hidden;
-  border-radius:10px;
-}
+#adSlot{max-height:48px;overflow:hidden;border-radius:10px}
 #adSlot:empty{display:none}
 
-#scene{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  justify-content:center;
+/* Players as court roster */
+.roster-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:2px 2px 0;
 }
+#scene{display:flex;flex-wrap:wrap;gap:8px}
 #scene:empty{display:none}
 #scene button{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  min-width:76px;
-  max-width:112px;
-  padding:10px 8px;
-  font-size:.72rem;
-  font-weight:650;
-  border-radius:14px;
-  border:1.5px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
-  cursor:pointer;
+  display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 42%;
+  max-width:100%;padding:10px;font-size:.78rem;font-weight:650;
+  border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);cursor:pointer;text-align:left;
 }
 #scene button .av{
-  width:36px;height:36px;
-  border-radius:50%;
-  background:var(--blue);
-  display:flex;align-items:center;justify-content:center;
-  font-size:.85rem;
-  font-weight:800;
-  color:#fff;
+  width:34px;height:34px;border-radius:50%;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;
+  font-weight:800;color:#fff;flex-shrink:0;
 }
-#scene .on{
-  border-color:var(--blue);
-  background:var(--soft);
-  box-shadow:0 0 0 2px rgba(47,111,237,.35);
-}
+#scene button .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+#scene button .meta b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene button .meta span{font-size:.68rem;color:var(--muted);font-weight:600}
+#scene .on{border-color:var(--blue);background:var(--soft);box-shadow:0 0 0 2px rgba(47,111,237,.3)}
+#scene .me{border-color:#4a6fa8}
 
 #log{
-  flex:1;
-  overflow-y:auto;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+  flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px;
   -webkit-overflow-scrolling:touch;
 }
 .m{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px 12px;
-  font-size:.9rem;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;font-size:.9rem;
 }
+.m.mine{border-color:#355a9a;background:var(--soft)}
 .m small{
-  display:block;
-  color:var(--muted);
-  font-size:.72rem;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.04em;
-  margin-bottom:4px;
+  display:block;color:var(--muted);font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;
 }
 .m button{
-  font-size:.7rem;
-  padding:3px 8px;
-  margin-left:4px;
-  border-radius:6px;
-  border:1px solid var(--line);
-  background:var(--soft);
-  color:var(--muted);
-  cursor:pointer;
+  font-size:.68rem;padding:3px 8px;margin-left:4px;border-radius:6px;
+  border:1px solid var(--line);background:var(--soft);color:var(--muted);cursor:pointer;
 }
-.pv{
-  border-color:var(--blue);
-  background:var(--soft);
-}
+.pv{border-color:var(--blue);background:#122038}
 
 .row{display:flex;gap:8px}
 .row>input{flex:1;min-width:0}
-.composer button,
-#go{
-  background:var(--blue);
-  color:#fff;
-  border:none;
-  border-radius:12px;
-  padding:12px 14px;
-  font-weight:700;
-  cursor:pointer;
-  min-width:72px;
+#go,.composer button{
+  background:var(--blue);color:#fff;border:none;border-radius:12px;
+  padding:12px 14px;font-weight:700;cursor:pointer;min-width:72px;
 }
 #vote{gap:8px}
 #vote button{
-  flex:1;
-  padding:12px;
-  border-radius:12px;
-  font-weight:700;
-  border:1.5px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
-  cursor:pointer;
+  flex:1;padding:12px;border-radius:12px;font-weight:700;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
 }
 #g{border-color:var(--danger);color:var(--danger)}
 #ng{border-color:var(--ok);color:var(--ok)}
 #next,#sue{
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  font-weight:700;
-  border:none;
-  cursor:pointer;
+  width:100%;padding:13px;border-radius:12px;font-weight:700;border:none;cursor:pointer;
 }
 #next{background:var(--blue);color:#fff}
 #sue{background:transparent;color:var(--danger);border:1.5px solid var(--danger)}
 
+/* Whisper panel */
 #pm{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  align-items:center;
+  background:var(--card);border:1px solid var(--blue);border-radius:14px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;
 }
 #pm:empty{display:none}
-#pm input{flex:1;min-width:120px}
+#pm .pm-head{font-size:.8rem;font-weight:700;color:#9ec1ff}
+#pm .pm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#pm input{flex:1;min-width:100px}
 #pm button{
-  padding:8px 10px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
-  font-size:.8rem;
-  font-weight:650;
-  cursor:pointer;
+  padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--soft);color:var(--ink);font-size:.78rem;font-weight:650;cursor:pointer;
 }
+#pm button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 
-#acts{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  justify-content:center;
-}
-#acts:empty{display:none}
+#acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #acts button{
-  padding:8px 12px;
-  border-radius:999px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
-  font-size:.78rem;
-  font-weight:650;
-  cursor:pointer;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:.76rem;font-weight:650;cursor:pointer;
 }
 
-/* Sheet menu */
 #sheet{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.55);
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  z-index:50;
-  padding:12px;
+  position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;
+  align-items:flex-end;justify-content:center;z-index:50;padding:12px;
 }
 #sheet .panel{
-  width:100%;
-  max-width:440px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px 18px 14px 14px;
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;
 }
-
+.menu-btn{
+  font-size:.75rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px;cursor:pointer;
+}
 [hidden]{display:none!important}
 </style>
 </head><body>
 <div id="app">
 
-<!-- AUTH -->
 <section id="auth">
   <div class="brand">
     <div class="mark">⚖</div>
     <h1>31st Night</h1>
-    <p>Court is in session. Defend yourself — or judge the truth.</p>
+    <p>Among friends: accuse, defend, be the lawyer — or judge.</p>
   </div>
-
   <div class="auth-card">
     <div class="tabs">
       <button type="button" id="tabIn" class="on">Log in</button>
       <button type="button" id="tabUp">Sign up</button>
     </div>
-
     <div class="field">
       <label for="u">Username</label>
       <input id="u" autocomplete="username" placeholder="Your username">
@@ -437,23 +238,24 @@ input:focus{
       <label for="pw">Password</label>
       <input id="pw" type="password" autocomplete="current-password" placeholder="8+ characters">
     </div>
-
     <button type="button" class="btn btn-primary" id="authGo">Log in</button>
     <div id="authErr"></div>
-
     <button type="button" class="btn btn-ghost" id="guestGo">Play as guest</button>
-    <p class="hint" style="text-align:center">Guest balance can be lost if you clear the browser. Sign up to keep it.</p>
+    <p class="hint" style="text-align:center">Guest balance can reset if you clear the browser. Sign up to keep it on any phone.</p>
   </div>
 </section>
 
-<!-- GAME -->
 <section id="game" hidden>
-  <div class="header">
-    <div class="title">
-      <b>31st Night · Court</b>
-      <button type="button" class="menu" id="openMenu">Menu</button>
+  <div class="sheet-card" id="charge">
+    <div class="toprow">
+      <span class="badge" id="caseBadge">Charge sheet</span>
+      <button type="button" class="menu-btn" id="openMenu">Menu</button>
     </div>
-    <div id="info">Joining court…</div>
+    <h2 id="caseTitle">Waiting for court…</h2>
+    <div class="sheet-meta" id="info">Enter your name below to join a case with friends.</div>
+    <div class="role-pill" id="rolePill" hidden></div>
+    <div class="stamp" id="stamp" hidden></div>
+    <div class="turn-bar" id="turnBar" hidden></div>
   </div>
 
   <div class="top-bar">
@@ -462,14 +264,12 @@ input:focus{
   </div>
   <div id="adStatus"></div>
   <div id="adSlot">
-    <ins class="adsbygoogle"
-         style="display:block;width:100%;max-height:50px"
-         data-ad-client="ca-pub-7145177427310109"
-         data-ad-slot="0000000000"
-         data-ad-format="horizontal"
-         data-full-width-responsive="false"></ins>
+    <ins class="adsbygoogle" style="display:block;width:100%;max-height:48px"
+         data-ad-client="ca-pub-7145177427310109" data-ad-slot="0000000000"
+         data-ad-format="horizontal" data-full-width-responsive="false"></ins>
   </div>
 
+  <div class="roster-label" id="rosterLabel" hidden>In court · tap someone to whisper</div>
   <div id="scene"></div>
   <div id="log" aria-live="polite"></div>
 
@@ -479,8 +279,8 @@ input:focus{
   </div>
 
   <div class="row composer">
-    <input id="in" maxlength="300" placeholder="Type for court" aria-label="Message">
-    <button type="button" id="go">Send</button>
+    <input id="in" maxlength="300" placeholder="Your name in court" aria-label="Message or name">
+    <button type="button" id="go">Join</button>
   </div>
 
   <div id="pm"></div>
@@ -489,11 +289,10 @@ input:focus{
   <button type="button" id="next" hidden>Next case</button>
 </section>
 
-<!-- MENU SHEET -->
 <div id="sheet" hidden>
   <div class="panel">
     <b style="font-size:1rem">Menu</b>
-    <p id="whoLine" class="hint" style="margin:0;color:var(--muted);font-size:.85rem"></p>
+    <p id="whoLine" class="hint"></p>
     <button type="button" class="btn btn-ghost" id="closeMenu">Back to court</button>
     <button type="button" class="btn btn-ghost" id="lo">Log out</button>
     <button type="button" class="btn btn-danger" id="del">Delete account</button>
@@ -502,11 +301,10 @@ input:focus{
 
 </div>
 
-<noscript><p>Open this on Safari or Chrome with JavaScript on.</p></noscript>
 <script>
 const URL_='https://fwgphgbsbrvzoooxjwjq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_bG5lWQf65jRGeXIkm0uj6A_zBBLdyDs';
 const $=id=>document.getElementById(id);
-let token,name_,caseId,seen=new Set(),busy=false,mode='in'; // in | up
+let token,name_,caseId,seen=new Set(),busy=false,mode='in',blocked=[];
 
 try{token=localStorage.courtToken||sessionStorage.t}catch{}
 if(!token){
@@ -524,25 +322,16 @@ const fail=e=>{$('info').textContent='Error: '+e.message};
 const authFail=e=>{$('authErr').textContent=e.message||String(e)};
 
 function showGame(){
-  $('auth').hidden=true;
-  $('game').hidden=false;
+  $('auth').hidden=true;$('game').hidden=false;
   try{name_=localStorage.courtName}catch{}
-  if(name_){
-    $('in').placeholder='Type for court';
-    join().catch(fail);
-  }else{
-    $('info').textContent='Enter a name for court, then join.';
-    $('in').placeholder='Your name in court';
-    $('go').textContent='Join';
+  if(name_){ $('in').placeholder='Speak in court';$('go').textContent='Send';join().catch(fail); }
+  else{
+    $('caseTitle').textContent='Join a case';
+    $('info').textContent='Play with friends. The game can make you the accused, the accuser, a lawyer, or a judge.';
+    $('in').placeholder='Your name in court';$('go').textContent='Join';
   }
 }
-function showAuth(){
-  $('game').hidden=true;
-  $('auth').hidden=false;
-  $('sheet').hidden=true;
-}
 
-/* Tabs */
 function setMode(m){
   mode=m;
   $('tabIn').classList.toggle('on',m==='in');
@@ -559,56 +348,98 @@ $('authGo').onclick=async()=>{
   const c=creds();
   if(!c.p_user||c.p_pass.length<8){authFail(new Error('Username + password (8+) required'));return;}
   try{
-    if(mode==='up'){
-      await rpc('sign_up',c);
-      $('authErr').textContent='Account created. Logging you in…';
-    }
+    if(mode==='up'){await rpc('sign_up',c);$('authErr').textContent='Account created. Logging in…';}
     const t=await rpc('log_in',c);
     if(!t){authFail(new Error('Wrong username or password'));return;}
     try{localStorage.courtToken=t;token=t}catch{}
     showGame();
   }catch(e){authFail(e)}
 };
-$('guestGo').onclick=()=>{
-  // keep current token as guest
-  showGame();
-};
-
-/* Auto-enter if already named this session */
-try{
-  if(localStorage.courtName){
-    showGame();
-  }
-}catch{}
+$('guestGo').onclick=()=>showGame();
+try{if(localStorage.courtName)showGame()}catch{}
 
 async function join(){
   caseId=await rpc('join_case',{p_name:name_});
   try{localStorage.courtName=name_}catch{}
   seen.clear();$('pm').textContent='';$('log').textContent='';
-  $('in').value='';$('in').placeholder='Type for court';$('go').textContent='Send';$('next').hidden=true;
+  $('in').value='';$('in').placeholder='Speak in court';$('go').textContent='Send';$('next').hidden=true;
   await refresh();
 }
+
+function roleLabel(r){
+  const map={
+    accused:'Accused — defend yourself',
+    accuser:'Accuser — press the case',
+    'accused lawyer':'Lawyer for the accused',
+    'accuser lawyer':'Lawyer for the accuser',
+    judge:'Judge',
+    judge1:'Judge',
+    judge2:'Judge',
+    judge3:'Judge'
+  };
+  return map[r]||r;
+}
+function roleShort(r){
+  if(!r)return 'Court';
+  if(r.startsWith('judge'))return 'Judge';
+  if(r==='accused')return 'Accused';
+  if(r==='accuser')return 'Accuser';
+  if(r==='accused lawyer')return 'Defence lawyer';
+  if(r==='accuser lawyer')return 'Prosecution';
+  return r;
+}
+function initials(r,name){
+  if(name&&name.trim())return name.trim().slice(0,2).toUpperCase();
+  return ({accused:'AC',accuser:'AR','accused lawyer':'DL','accuser lawyer':'PL'}[r]||'JG');
+}
+
 async function refresh(){
   if(!caseId||busy)return;busy=true;
   try{
     const id=caseId,s=await rpc('case_state',{p_case:id});
     if(!s||id!==caseId)return;
-    let info='You be: '+s.role.toUpperCase()+'\n'+s.story+'\nFor court: '+s.players.map(p=>p.name+' ('+p.role+')').join(', ');
-    if(s.guilty!==null)info+='\n'+(s.result?'Truth: ':'Secret, you only: ')+(s.guilty?'Accused DO am.':'Accused NO do am.');
-    if(!s.result)info+='\n'+(!s.turn?'Waiting: need at least 3 people.':s.turn===s.role?'YOUR TURN: '+s.left+'s':s.turn+' dey talk: '+s.left+'s');
-    if(s.result)info+='\nVERDICT: '+s.result.toUpperCase();
-    $('info').textContent=info;
-    $('vote').hidden=!(s.role.startsWith('judge')&&!s.result);
+
+    $('caseBadge').textContent=s.result?'Verdict':'Charge sheet';
+    $('caseTitle').textContent=s.story?String(s.story).split(/[.\n]/)[0].slice(0,72):(s.result?'Case closed':'Case open');
+
+    let meta='';
+    if(s.story)meta+=s.story+'\n\n';
+    meta+='In this case: '+s.players.map(p=>p.name+' · '+roleShort(p.role)).join(' · ');
+    if(s.guilty!==null){
+      meta+='\n'+(s.result?'Truth: ':'Only you know: ')+(s.guilty?'Accused did it.':'Accused did not do it.');
+    }
+    $('info').textContent=meta;
+    $('info').style.whiteSpace='pre-line';
+
+    $('rolePill').hidden=false;
+    $('rolePill').textContent='You are: '+roleLabel(s.role);
+    $('rolePill').classList.add('you');
+
+    const stamp=$('stamp');
+    if(s.result==='guilty'){stamp.hidden=false;stamp.textContent='GUILTY';stamp.className='stamp guilty';}
+    else if(s.result==='not guilty'){stamp.hidden=false;stamp.textContent='NOT GUILTY';stamp.className='stamp free';}
+    else {stamp.hidden=true}
+
+    const tb=$('turnBar');
+    if(s.result){tb.hidden=false;tb.className='turn-bar';tb.textContent='Verdict delivered. Start next case when ready.';}
+    else if(!s.turn){tb.hidden=false;tb.className='turn-bar';tb.textContent='Waiting for at least 3 people in this case…';}
+    else if(s.turn===s.role){tb.hidden=false;tb.className='turn-bar mine';tb.textContent='Your turn to speak · '+s.left+'s left';}
+    else {tb.hidden=false;tb.className='turn-bar';tb.textContent=roleShort(s.turn)+' is speaking · '+s.left+'s left';}
+
+    $('vote').hidden=!(s.role&&s.role.startsWith('judge')&&!s.result);
     $('next').hidden=!s.result;
+    $('rosterLabel').hidden=!s.players.length;
+
     for(const m of s.messages){
       if(seen.has(m.id))continue;seen.add(m.id);
-      const d=document.createElement('div');d.className='m';d.dataset.role=m.role;
-      const w=document.createElement('small');w.textContent=m.name+' · '+m.role;
+      const d=document.createElement('div');d.className='m'+(m.role===s.role?' mine':'');d.dataset.role=m.role;
+      const w=document.createElement('small');w.textContent=m.name+' · '+roleShort(m.role);
       const b=document.createElement('button');b.textContent='Report';
-      b.onclick=()=>rpc('report_message',{p_message:m.id}).then(()=>d.remove(),e=>fail(e));
+      b.onclick=()=>rpc('report_message',{p_message:m.id}).then(()=>d.remove(),fail);
       d.append(w,document.createTextNode(m.body+' '),b);
       $('log').append(d);$('log').scrollTop=$('log').scrollHeight;
     }
+
     const x=await rpc('extras',{p_case:id});if(!x||id!==caseId)return;
     draw(s,x);
     const hide=await rpc('blocked_roles',{p_case:id});if(id!==caseId)return;
@@ -616,36 +447,46 @@ async function refresh(){
   }catch(e){console.error(e)}finally{busy=false}
 }
 
-const initials=r=>({
-  accused:'AC',accuser:'AR','accused lawyer':'AL','accuser lawyer':'PL',judge:'JG'
-}[r]||'CT');
 const act=(fn,a)=>rpc(fn,a).then(refresh,fail);
-function btn(box,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b);return b}
+function btn(box,label,fn,cls){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  if(cls)b.className=cls;b.onclick=fn;box.append(b);return b;
+}
+
 function draw(s,x){
-  $('bal').textContent='₦'+(x.balance||0).toLocaleString('en');
+  $('bal').textContent='₦'+Number(x.balance||0).toLocaleString('en')+' play money';
   $('scene').textContent='';
   for(const p of s.players){
     const me=p.role===s.role;
-    const b=btn($('scene'),p.name+(me?' (you)':''),()=>{if(!me)talk(p.role,s.role)});
-    const av=document.createElement('div');av.className='av';
-    av.textContent=(x.emotes&&x.emotes[p.role])?String(x.emotes[p.role]).slice(0,2):initials(p.role);
-    b.prepend(av);
-    if(p.role===s.turn&&!s.result)b.className='on';
+    const b=document.createElement('button');
+    b.type='button';
+    if(me)b.classList.add('me');
+    if(p.role===s.turn&&!s.result)b.classList.add('on');
+    b.onclick=()=>{if(!me)talk(p.role,s.role,p.name)};
+    const av=document.createElement('div');av.className='av';av.textContent=initials(p.role,p.name);
+    const meta=document.createElement('div');meta.className='meta';
+    const nm=document.createElement('b');nm.textContent=p.name+(me?' (you)':'');
+    const rl=document.createElement('span');rl.textContent=roleShort(p.role)+(me?'':' · tap to whisper');
+    meta.append(nm,rl);b.append(av,meta);$('scene').append(b);
   }
+
   const lost=s.result==='guilty'?'accused':s.result==='not guilty'?'accuser':'';
   $('sue').hidden=!(lost===s.role&&!x.next&&s.players.some(p=>p.role===lost+' lawyer'));
   if(x.next){
     $('next').hidden=false;$('next').textContent='Go to lawyer case';
     $('next').onclick=()=>{caseId=x.next;seen.clear();$('log').textContent='';$('pm').textContent='';refresh()};
   }else{
-    $('next').textContent='Next case';
+    $('next').textContent='Take a new case';
     $('next').onclick=()=>join().catch(fail);
   }
+
   for(const m of x.pms){
     const key='p'+m.id+m.status;if(seen.has(key))continue;seen.add(key);
-    let d=$('p'+m.id);if(!d){d=document.createElement('div');d.id='p'+m.id;d.className='m pv';$('log').append(d)}
+    let d=$('p'+m.id);
+    if(!d){d=document.createElement('div');d.id='p'+m.id;d.className='m pv';$('log').append(d)}
     if(m.from_role!==s.role)d.dataset.role=m.from_role;
-    d.textContent='Private · '+m.from_role+' → '+m.to_role+': '+(m.price?'Offer ₦'+m.price.toLocaleString('en')+' ('+m.status+')':m.body)+' ';
+    d.textContent='Whisper · '+roleShort(m.from_role)+' → '+roleShort(m.to_role)+': '+
+      (m.price?'₦'+Number(m.price).toLocaleString('en')+' offer ('+m.status+')':m.body)+' ';
     if(m.to_role===s.role){
       if(m.status==='open'){
         btn(d,'Pay',()=>act('answer_offer',{p_offer:m.id,p_pay:true}));
@@ -656,69 +497,62 @@ function draw(s,x){
     $('log').scrollTop=$('log').scrollHeight;
   }
 }
-let blocked=[];
-function talk(to,mine){
+
+function talk(to,mine,toName){
   const box=$('pm');box.textContent='';
-  const i=document.createElement('input');i.placeholder='Private to '+to;box.append(i);
+  const head=document.createElement('div');head.className='pm-head';
+  head.textContent='Private with '+(toName||roleShort(to))+' · others cannot see this';
+  box.append(head);
+  const row=document.createElement('div');row.className='pm-row';
+  const i=document.createElement('input');i.placeholder='Whisper or offer amount…';row.append(i);
   const send=(body,price)=>{act('send_pm',{p_case:caseId,p_to:to,p_body:body,p_price:price});i.value=''};
-  btn(box,'Send',()=>i.value.trim()&&send(i.value.trim(),null));
-  if(mine.startsWith('judge')){
-    btn(box,'Set price',()=>{const n=parseInt(i.value.replace(/\D/g,''),10);n?send('price',n):alert('Type amount')});
-    btn(box,'Expose',()=>act('expose',{p_case:caseId,p_who:to}));
+  btn(row,'Send',()=>i.value.trim()&&send(i.value.trim(),null),'primary');
+  if(mine&&mine.startsWith('judge')){
+    btn(row,'Price',()=>{const n=parseInt(i.value.replace(/\D/g,''),10);n?send('price',n):alert('Type amount')});
+    btn(row,'Expose',()=>act('expose',{p_case:caseId,p_who:to}));
   }
-  btn(box,blocked.includes(to)?'Unblock':'Block',()=>{act('toggle_block',{p_case:caseId,p_role:to});box.textContent=''});
-  btn(box,'✕',()=>box.textContent='');
+  btn(row,blocked.includes(to)?'Unblock':'Block',()=>{act('toggle_block',{p_case:caseId,p_role:to});box.textContent=''});
+  btn(row,'Close',()=>box.textContent='');
+  box.append(row);
+  i.focus();
 }
 
-/* Court actions (no emoji spam) */
 const ACTIONS=[
   ['Objection','Objection!'],
-  ['Sweating','I dey sweat for this matter.'],
-  ['Gavel','Order in the court.'],
-  ['Point','Look well at the evidence.']
+  ['I dey sweat','I dey sweat for this matter.'],
+  ['Order','Order in the court.'],
+  ['Evidence','Look well at the evidence.']
 ];
 for(const [label,body] of ACTIONS){
   btn($('acts'),label,()=>caseId&&act('emote',{p_case:caseId,p_emote:body}));
 }
 
-/* Earn */
 const WATCH_SECS=8, COOLDOWN_SECS=30;
 let adBusy=false, adCooldownUntil=0;
 function setAdStatus(t){$('adStatus').textContent=t||''}
 function tickCooldown(){
   const left=Math.ceil((adCooldownUntil-Date.now())/1000);
-  if(left>0){
-    $('ad').disabled=true;$('ad').textContent='Wait '+left+'s';
-    setTimeout(tickCooldown,1000);
-  }else if(!adBusy){
-    $('ad').disabled=false;$('ad').textContent='Earn ₦5k';setAdStatus('');
-  }
+  if(left>0){$('ad').disabled=true;$('ad').textContent='Wait '+left+'s';setTimeout(tickCooldown,1000);}
+  else if(!adBusy){$('ad').disabled=false;$('ad').textContent='Earn ₦5k';setAdStatus('');}
 }
 $('ad').onclick=()=>{
   if(adBusy||Date.now()<adCooldownUntil)return;
-  adBusy=true;$('ad').disabled=true;
-  let left=WATCH_SECS;
-  setAdStatus('Watching… stay on screen');
-  $('ad').textContent=left+'s…';
+  adBusy=true;$('ad').disabled=true;let left=WATCH_SECS;
+  setAdStatus('Watching… stay on screen');$('ad').textContent=left+'s…';
   const timer=setInterval(()=>{
     left--;
     if(left>0)$('ad').textContent=left+'s…';
     else{
       clearInterval(timer);
       act('add_ad_money',{}).then(()=>{
-        setAdStatus('+₦5,000 added');
-        adBusy=false;adCooldownUntil=Date.now()+COOLDOWN_SECS*1000;tickCooldown();
-      },e=>{
-        adBusy=false;$('ad').disabled=false;$('ad').textContent='Earn ₦5k';
-        setAdStatus(e.message||'Reward failed');
-      });
+        setAdStatus('+₦5,000 added');adBusy=false;adCooldownUntil=Date.now()+COOLDOWN_SECS*1000;tickCooldown();
+      },e=>{adBusy=false;$('ad').disabled=false;$('ad').textContent='Earn ₦5k';setAdStatus(e.message||'Failed');});
     }
   },1000);
 };
 try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
 
 $('sue').onclick=()=>act('sue_lawyer',{p_case:caseId});
-
 function restart(t){
   try{
     sessionStorage.removeItem('t');
@@ -727,17 +561,11 @@ function restart(t){
   }catch{}
   location.reload();
 }
-$('openMenu').onclick=()=>{
-  $('whoLine').textContent=name_?'In court as '+name_:'Guest session';
-  $('sheet').hidden=false;
-};
+$('openMenu').onclick=()=>{$('whoLine').textContent=name_?'In court as '+name_:'Guest';$('sheet').hidden=false};
 $('closeMenu').onclick=()=>$('sheet').hidden=true;
 $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').hidden=true};
-$('lo').onclick=()=>{if(confirm('Log out? Guest progress can be lost.'))restart()};
-$('del').onclick=()=>{
-  if(!confirm('Delete account, balance and messages forever?'))return;
-  rpc('delete_account',{}).then(()=>restart(),e=>alert(e.message));
-};
+$('lo').onclick=()=>{if(confirm('Log out?'))restart()};
+$('del').onclick=()=>{if(confirm('Delete account forever?'))rpc('delete_account',{}).then(()=>restart(),e=>alert(e.message))};
 
 async function go(){
   const v=$('in').value.trim();if(!v)return;
